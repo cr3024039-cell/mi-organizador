@@ -1,0 +1,88 @@
+.notas-buscar {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #2d2d2d;
+  border-radius: 10px;
+  font-size: 16px;
+  background: #151515;
+  color: #f9fafb;
+  margin-bottom: 12px;
+}
+
+.notas-nueva {
+  width: 100%;
+  padding: 12px;
+  background: #6366f1;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+.nota {
+  background: #151515;
+  border: 1px solid #262626;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+.nota.fijada {
+  border-color: #f59e0b;
+}
+
+.nota h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  color: #ffffff;
+}
+
+.nota p {
+  margin: 0 0 8px;
+  color: #d1d5db;
+  font-size: 15px;
+  white-space: pre-wrap;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.nota small {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+#notas-editor .editor-caja {
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.editor-caja textarea {
+  width: 100%;
+  min-height: 38vh;
+  padding: 12px;
+  border: 1px solid #2d2d2d;
+  border-radius: 10px;
+  font-size: 16px;
+  font-family: inherit;
+  background: #0b0b0b;
+  color: #f9fafb;
+  resize: none;
+}
+
+.notas-extra {
+  display: flex;
+  gap: 8px;
+}
+
+.notas-extra button {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #2d2d2d;
+  border-radius: 10px;
+  background: #0b0b0b;
+  color: #e5e7eb;
+  font-size: 15px;
+}
