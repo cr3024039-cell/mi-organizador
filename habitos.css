@@ -1,0 +1,189 @@
+.hm-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.hm-tabs button {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #2d2d2d;
+  border-radius: 10px;
+  background: #151515;
+  color: #9ca3af;
+  font-size: 15px;
+}
+
+.hm-tabs button.activo {
+  background: #6366f1;
+  border-color: #6366f1;
+  color: #ffffff;
+}
+
+.hm-nuevo {
+  width: 100%;
+  padding: 12px;
+  background: #6366f1;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+.hm-resumen {
+  margin-bottom: 16px;
+  color: #d1d5db;
+  font-size: 15px;
+}
+
+.hm-barra {
+  height: 8px;
+  background: #262626;
+  border-radius: 4px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.hm-relleno {
+  height: 100%;
+  width: 0;
+  background: #10b981;
+  transition: width 0.3s;
+}
+
+.hm-tarjeta {
+  background: #151515;
+  border: 1px solid #262626;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.hm-fila {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hm-icono {
+  font-size: 28px;
+}
+
+.hm-info {
+  flex: 1;
+  cursor: pointer;
+}
+
+.hm-nombre {
+  font-size: 17px;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.hm-meta {
+  font-size: 13px;
+  color: #9ca3af;
+  margin-top: 2px;
+}
+
+.hm-check {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid #3f3f46;
+  background: none;
+  color: #ffffff;
+  font-size: 20px;
+}
+
+.hm-check.hecho {
+  background: #10b981;
+  border-color: #10b981;
+}
+
+.hm-check:disabled {
+  opacity: 0.35;
+}
+
+.hm-dias {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.hm-dia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.hm-punto {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #3f3f46;
+  background: none;
+  padding: 0;
+}
+
+.hm-punto.libre {
+  opacity: 0.25;
+}
+
+.hm-punto.fallo {
+  border-color: #ef4444;
+}
+
+.hm-punto.hoy {
+  border-color: #6366f1;
+}
+
+.hm-punto.hecho {
+  background: #10b981;
+  border-color: #10b981;
+}
+
+.hm-meta-cab {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.hm-btns {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.hm-btns button {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #2d2d2d;
+  border-radius: 10px;
+  background: #0b0b0b;
+  color: #e5e7eb;
+  font-size: 15px;
+}
+
+.hm-cumplida .hm-relleno {
+  background: #f59e0b;
+}
+
+.hm-emojis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hm-emojis button {
+  width: 44px;
+  height: 44px;
+  font-size: 22px;
+  border: 1px solid #2d2d2d;
+  border-radius: 10px;
+  back
