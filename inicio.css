@@ -1,0 +1,65 @@
+.oculto {
+  display: none !important;
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  min-height: 44px;
+}
+
+.btn-volver {
+  background: #151515;
+  border: 1px solid #2d2d2d;
+  color: #ffffff;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  font-size: 22px;
+}
+
+.titulo-app {
+  font-size: 24px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.fecha-hoy {
+  color: #9ca3af;
+  margin: 0 0 18px;
+  font-size: 15px;
+}
+
+.cuadricula {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.tarjeta {
+  background: #151515;
+  border: 1px solid #262626;
+  border-radius: 16px;
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #f9fafb;
+  font-size: 16px;
+}
+
+.tarjeta .icono {
+  font-size: 34px;
+}
+
+.tarjeta small {
+  color: #9ca3af;
+  font-size: 12px;
+}
+
+.tarjeta.pronto {
+  opacity: 0.55;
+}
