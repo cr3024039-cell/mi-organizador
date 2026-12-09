@@ -5,6 +5,9 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,6 +23,20 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - name: Preparar llave de firma
+        run: |
+          if [ ! -f signing/debug.keystore ]; then
+            mkdir -p signing
+            keytool -genkeypair -v -keystore signing/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Mi Organizador,O=Personal,C=GT"
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git add signing/debug.keystore
+            git commit -m "Agregar llave de firma"
+            git push
+          fi
+          mkdir -p ~/.android
+          cp signing/debug.keystore ~/.android/debug.keystore
+
       - name: Preparar carpeta web
         run: |
           mkdir -p www
@@ -32,6 +49,11 @@ jobs:
 
       - name: Agregar Android
         run: npx cap add android
+
+      - name: Numerar la versión
+        run: |
+          sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/" android/app/build.gradle
+          sed -i "s/versionName \"1.0\"/versionName \"1.${{ github.run_number }}\"/" android/app/build.gradle
 
       - name: Agregar permisos de Android
         run: |
