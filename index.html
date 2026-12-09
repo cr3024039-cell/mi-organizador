@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi Organizador</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="inicio.css">
+</head>
+<body>
+  <header class="cabecera">
+    <button id="btnVolver" class="btn-volver oculto" aria-label="Volver">←</button>
+    <div id="tituloApp" class="titulo-app">Mi Organizador</div>
+  </header>
+
+  <section id="inicio" class="vista">
+    <p id="fechaHoy" class="fecha-hoy"></p>
+    <div id="cuadricula" class="cuadricula"></div>
+  </section>
+
+  <section id="modulo-proximamente" class="vista oculto">
+    <p id="msgProximamente" class="vacio"></p>
+  </section>
+
+  <section id="modulo-tareas" class="vista oculto">
+    <div class="resumen">
+      <span id="contador">Sin tareas</span>
+      <div class="barra"><div id="progreso"></div></div>
+    </div>
+
+    <div class="nueva">
+      <input id="titulo" type="text" placeholder="Nueva tarea...">
+      <div class="fila">
+        <select id="prioridad">
+          <option value="media">Media</option>
+          <option value="alta">Alta</option>
+          <option value="baja">Baja</option>
+        </select>
+        <input id="fecha" type="date">
+      </div>
+      <select id="repite">
+        <option value="no">No se repite</option>
+        <option value="diaria">Todos los días</option>
+        <option value="alterna">Un día sí y otro no</option>
+      </select>
+      <label for="hora" class="etiqueta">Hora del recordatorio (opcional)</label>
+      <input id="hora" type="time">
+      <button id="btnAgregar">Agregar</button>
+    </div>
+
+    <div class="filtros">
+      <button class="filtro activo" data-filtro="todas">Todas</button>
+      <button class="filtro" data-filtro="pendientes">Pendientes</button>
+      <button class="filtro" data-filtro="hechas">Hechas</button>
+    </div>
+
+    <ul id="lista"></ul>
+
+    <div id="editor" class="editor oculto">
+      <div class="editor-caja">
+        <h2>Editar tarea</h2>
+        <input id="editTitulo" type="text" placeholder="Título">
+        <select id="editPrioridad">
+          <option value="media">Media</option>
+          <option value="alta">Alta</option>
+          <option value="baja">Baja</option>
+        </select>
+        <div id="editFechaBox">
+          <label for="editFecha" class="etiqueta">Fecha límite</label>
+          <input id="editFecha" type="date">
+        </div>
+        <label for="editHora" class="etiqueta">Hora del recordatorio</label>
+        <input id="editHora" type="time">
+        <div class="editor-botones">
+          <button id="btnCancelar" class="btn-sec">Cancelar</button>
+          <button id="btnGuardarEdicion" class="btn-pri">Guardar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="utilidades.js"></script>
+  <script src="tareas.js"></script>
+  <script src="app.js"></script>
+</body>
+        </html>
