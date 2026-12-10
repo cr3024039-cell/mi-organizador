@@ -25,4 +25,24 @@ function diasEntre(a, b) {
 
 function formatearFecha(texto) {
   return texto.split("-").reverse().join("/");
-    }
+}
+
+function crear(tag, clase, texto) {
+  const e = document.createElement(tag);
+  if (clase) e.className = clase;
+  if (texto !== undefined) e.textContent = texto;
+  return e;
+}
+
+function fmtQ(n) {
+  return (
+    "Q" + n.toLocaleString("es-GT", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+  );
+}
+
+function fmtMin(n) {
+  if (n < 60) return n + " min";
+  const h = Math.floor(n / 60);
+  const m = n % 60;
+  return h + " h" + (m ? " " + m + " min" : "");
+}
