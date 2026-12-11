@@ -1,0 +1,139 @@
+.st-card {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.st-titulo {
+  margin: 0 0 2px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.st-sub {
+  font-size: 12px;
+  color: var(--texto2);
+  margin-bottom: 10px;
+}
+
+.st-vacio {
+  font-size: 14px;
+  color: var(--texto3);
+  padding: 6px 0;
+}
+
+.st-grafica {
+  display: flex;
+  gap: 6px;
+  align-items: flex-end;
+}
+
+.st-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.st-val {
+  font-size: 11px;
+  color: var(--texto2);
+  white-space: nowrap;
+}
+
+.st-caja {
+  height: 90px;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.st-barra {
+  width: 70%;
+  min-height: 4px;
+  background: var(--grad);
+  border-radius: 6px 6px 0 0;
+}
+
+.st-barra.vacia {
+  background: #2a1f60;
+}
+
+.st-et {
+  font-size: 11px;
+  color: var(--texto3);
+}
+
+.st-fila {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--borde);
+  font-size: 14px;
+}
+
+.st-fila:last-child {
+  border-bottom: none;
+}
+
+.st-fila span:last-child {
+  color: #a78bfa;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.st-prog {
+  margin-bottom: 10px;
+}
+
+.st-prog-cab {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.st-prog-barra {
+  height: 8px;
+  background: #2a1f60;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.st-prog-barra div {
+  height: 100%;
+  background: var(--grad);
+  border-radius: 4px;
+}
+
+.st-chips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.st-chip {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 10px 4px;
+  text-align: center;
+}
+
+.st-chip .v {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.st-chip .e {
+  font-size: 11px;
+  color: var(--texto2);
+}
