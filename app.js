@@ -9,8 +9,8 @@ const MODULOS = [
   { id: "ejercicio", nombre: "Ejercicio", icono: "💪", sub: "Cuida tu salud", grupo: "Personal", listo: true },
   { id: "pomodoro", nombre: "Temporizador", icono: "⏱️", sub: "Enfócate mejor", grupo: "Productividad", listo: true },
   { id: "herramientas", nombre: "Herramientas", icono: "🧮", sub: "Utilidades extras", grupo: "Productividad", listo: true },
-  { id: "estadisticas", nombre: "Estadísticas", icono: "📊", sistema: true, listo: false },
-  { id: "ajustes", nombre: "Ajustes", icono: "⚙️", sistema: true, listo: false },
+  { id: "estadisticas", nombre: "Estadísticas", icono: "📊", sistema: true, listo: true },
+  { id: "ajustes", nombre: "Ajustes", icono: "⚙️", sistema: true, listo: true },
   { id: "logros", nombre: "Logros", icono: "🏆", sistema: true, listo: false }
 ];
 
@@ -68,6 +68,15 @@ function ponerCabecera(titulo, conVolver) {
   refCabecera.classList.remove("oculto");
   refTitulo.textContent = titulo;
   refVolver.classList.toggle("oculto", !conVolver);
+}
+
+function refrescarModulo(id) {
+  const f = window["refrescar_" + id];
+  if (typeof f === "function") {
+    try {
+      f();
+    } catch (e) {}
+  }
 }
 
 /* ---------- Carga de módulos ---------- */
@@ -176,6 +185,7 @@ function mostrar(destino, alListo) {
 
   if (m.estatico) {
     mostrarVista("modulo-" + id);
+    refrescarModulo(id);
     if (alListo) alListo();
     return;
   }
@@ -184,6 +194,7 @@ function mostrar(destino, alListo) {
     if (actual !== destino) return;
     if (ok) {
       mostrarVista("modulo-" + id);
+      refrescarModulo(id);
       if (alListo) alListo();
     } else {
       refMsg.textContent =
@@ -272,6 +283,13 @@ window.addEventListener("popstate", e => {
   cerrarHoja();
   mostrar(e.state && e.state.v ? e.state.v : "inicio");
 });
+
+try {
+  const acento = localStorage.getItem("ajustes_acento");
+  if (acento && acento !== "violeta") {
+    document.documentElement.setAttribute("data-acento", acento);
+  }
+} catch (e) {}
 
 try {
   history.replaceState({ v: "inicio" }, "");
