@@ -1,241 +1,44 @@
-.ah-total {
-  background: linear-gradient(135deg, #1e1b4b, #312e81);
-  border: 1px solid #4338ca;
-  border-radius: 16px;
-  padding: 18px;
-  margin-bottom: 16px;
-  text-align: center;
-}
+.ah-total { background: linear-gradient(135deg, #2a1a7a, #1b1050 55%, #0f2a6b); border: 1px solid #4a36a8; border-radius: 20px; padding: 18px; margin-bottom: 16px; text-align: center; box-shadow: var(--brillo); }
+.ah-total-label { color: #c7d2fe; font-size: 14px; }
+.ah-total-num { color: #ffffff; font-size: 34px; font-weight: 800; margin: 4px 0; }
+.ah-total-sub { color: #a5b4fc; font-size: 13px; }
 
-.ah-total-label {
-  color: #c7d2fe;
-  font-size: 14px;
-}
+.ah-nueva { width: 100%; padding: 14px; background: var(--grad); color: #ffffff; border: none; border-radius: 14px; font-size: 16px; font-weight: 700; margin-bottom: 16px; box-shadow: var(--brillo); }
 
-.ah-total-num {
-  color: #ffffff;
-  font-size: 34px;
-  font-weight: bold;
-  margin: 4px 0;
-}
+.ah-tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 18px; padding: 14px; margin-bottom: 12px; }
+.ah-cab { display: flex; align-items: center; gap: 10px; }
+.ah-icono { font-size: 28px; }
+.ah-nombre { flex: 1; font-size: 17px; font-weight: 700; color: #ffffff; }
+.ah-pct { font-size: 16px; font-weight: 700; color: #a78bfa; }
+.ah-monto { margin-top: 10px; font-size: 18px; color: var(--texto); }
+.ah-monto small { color: var(--texto2); font-size: 14px; }
+.ah-barra { height: 10px; background: #2a1f60; border-radius: 5px; margin-top: 10px; overflow: hidden; }
+.ah-relleno { height: 100%; width: 0; background: var(--grad); border-radius: 5px; transition: width 0.3s; }
+.ah-cumplida .ah-relleno { background: var(--alerta); }
+.ah-info { font-size: 13px; color: var(--texto2); margin-top: 6px; }
 
-.ah-total-sub {
-  color: #a5b4fc;
-  font-size: 13px;
-}
+.ah-btns { display: flex; gap: 8px; margin-top: 12px; }
+.ah-btns button { flex: 1; padding: 10px 4px; border: 1px solid var(--borde); border-radius: 12px; background: var(--fondo); color: var(--texto); font-size: 14px; }
+.ah-btns .ah-dep { background: #064e3b; border-color: var(--exito); color: #d1fae5; }
+.ah-btns .ah-ret { background: #450a0a; border-color: #ef4444; color: #fee2e2; }
 
-.ah-nueva {
-  width: 100%;
-  padding: 12px;
-  background: #6366f1;
-  color: #ffffff;
-  border: none;
-  border-radius: 10px;
-  font-size: 16px;
-  margin-bottom: 16px;
-}
+.ah-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ah-chips button { padding: 8px 12px; border: 1px solid var(--borde); border-radius: 20px; background: var(--fondo); color: var(--texto); font-size: 14px; }
+.ah-emojis { display: flex; flex-wrap: wrap; gap: 8px; }
+.ah-emojis button { width: 44px; height: 44px; font-size: 22px; border: 1px solid var(--borde); border-radius: 12px; background: var(--fondo); }
+.ah-emojis button.activo { border-color: var(--acento); background: var(--tarjeta2); }
 
-.ah-tarjeta {
-  background: #151515;
-  border: 1px solid #262626;
-  border-radius: 14px;
-  padding: 14px;
-  margin-bottom: 12px;
-}
+.ah-dialogo-info { margin: 0; color: var(--texto2); font-size: 14px; }
+#ah-ed-inicial-caja { display: flex; flex-direction: column; gap: 10px; }
+.ah-hist-lista { max-height: 55vh; overflow-y: auto; }
+.ah-mov { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--borde); }
+.ah-mov-info { flex: 1; min-width: 0; }
+.ah-mov-fecha { color: var(--texto); font-size: 15px; }
+.ah-mov-nota { color: var(--texto2); font-size: 13px; }
+.ah-mov-monto { font-size: 16px; font-weight: 700; white-space: nowrap; }
+.ah-mov-monto.mas { color: #34d399; }
+.ah-mov-monto.menos { color: var(--peligro); }
+.ah-mov button { background: none; border: none; font-size: 18px; color: var(--texto); }
 
-.ah-cab {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.ah-icono {
-  font-size: 28px;
-}
-
-.ah-nombre {
-  flex: 1;
-  font-size: 17px;
-  font-weight: 600;
-  color: #ffffff;
-}
-
-.ah-pct {
-  font-size: 16px;
-  font-weight: 600;
-  color: #a5b4fc;
-}
-
-.ah-monto {
-  margin-top: 10px;
-  font-size: 18px;
-  color: #f9fafb;
-}
-
-.ah-monto small {
-  color: #9ca3af;
-  font-size: 14px;
-}
-
-.ah-barra {
-  height: 10px;
-  background: #262626;
-  border-radius: 5px;
-  margin-top: 10px;
-  overflow: hidden;
-}
-
-.ah-relleno {
-  height: 100%;
-  width: 0;
-  background: #10b981;
-  transition: width 0.3s;
-}
-
-.ah-cumplida .ah-relleno {
-  background: #f59e0b;
-}
-
-.ah-info {
-  font-size: 13px;
-  color: #9ca3af;
-  margin-top: 6px;
-}
-
-.ah-btns {
-  display: flex;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.ah-btns button {
-  flex: 1;
-  padding: 10px 4px;
-  border: 1px solid #2d2d2d;
-  border-radius: 10px;
-  background: #0b0b0b;
-  color: #e5e7eb;
-  font-size: 14px;
-}
-
-.ah-btns .ah-dep {
-  background: #064e3b;
-  border-color: #10b981;
-  color: #d1fae5;
-}
-
-.ah-btns .ah-ret {
-  background: #450a0a;
-  border-color: #ef4444;
-  color: #fee2e2;
-}
-
-.ah-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.ah-chips button {
-  padding: 8px 12px;
-  border: 1px solid #2d2d2d;
-  border-radius: 20px;
-  background: #0b0b0b;
-  color: #e5e7eb;
-  font-size: 14px;
-}
-
-.ah-emojis {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.ah-emojis button {
-  width: 44px;
-  height: 44px;
-  font-size: 22px;
-  border: 1px solid #2d2d2d;
-  border-radius: 10px;
-  background: #0b0b0b;
-}
-
-.ah-emojis button.activo {
-  border-color: #6366f1;
-  background: #1e1b4b;
-}
-
-.ah-dialogo-info {
-  margin: 0;
-  color: #9ca3af;
-  font-size: 14px;
-}
-
-#ah-ed-inicial-caja {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.ah-hist-lista {
-  max-height: 55vh;
-  overflow-y: auto;
-}
-
-.ah-mov {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 0;
-  border-bottom: 1px solid #262626;
-}
-
-.ah-mov-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.ah-mov-fecha {
-  color: #f9fafb;
-  font-size: 15px;
-}
-
-.ah-mov-nota {
-  color: #9ca3af;
-  font-size: 13px;
-}
-
-.ah-mov-monto {
-  font-size: 16px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.ah-mov-monto.mas {
-  color: #34d399;
-}
-
-.ah-mov-monto.menos {
-  color: #f87171;
-}
-
-.ah-mov button {
-  background: none;
-  border: none;
-  font-size: 18px;
-  color: #e5e7eb;
-}
-
-.ah-borrar {
-  padding: 12px;
-  border: none;
-  border-radius: 10px;
-  font-size: 15px;
-  color: #f87171;
-  background: #262626;
-}
-
-#modulo-ahorro .editor-caja {
-  max-height: 92vh;
-  overflow-y: auto;
-  }
+.ah-borrar { padding: 12px; border: none; border-radius: 12px; font-size: 15px; color: var(--peligro); background: var(--tarjeta2); }
+#modulo-ahorro .editor-caja { max-height: 92vh; overflow-y: auto; }
